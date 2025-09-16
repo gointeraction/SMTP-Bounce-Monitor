@@ -4,7 +4,6 @@ import { BounceType, BounceEmail } from '../types';
 import StatCard from './StatCard';
 import BounceChart from './BounceChart';
 import BounceTable from './BounceTable';
-import ProviderChart from './ProviderChart';
 import { HardBounceIcon, SoftBounceIcon, SuppressionIcon, TotalIcon } from './icons';
 
 interface DashboardProps {
@@ -51,9 +50,8 @@ const Dashboard: React.FC<DashboardProps> = ({ bounces }) => {
                 />
             </div>
             
-            <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="mt-8">
                  <BounceChart data={bounces} />
-                 <ProviderChart data={bounces} />
             </div>
 
             <BounceTable bounces={bounces} />

@@ -9,7 +9,6 @@ export const MOCK_BOUNCES: Omit<BounceEmail, 'suppressed'>[] = [
     type: BounceType.Hard,
     reason: '550 5.1.1 The email account that you tried to reach does not exist.',
     status: 'Failed',
-    provider: 'mx.google.com',
   },
   {
     id: 'b2',
@@ -18,7 +17,6 @@ export const MOCK_BOUNCES: Omit<BounceEmail, 'suppressed'>[] = [
     type: BounceType.Soft,
     reason: '552 5.2.2 The email account that you tried to reach is over quota.',
     status: 'Delayed',
-    provider: 'mail.protection.outlook.com',
   },
   {
     id: 'b3',
@@ -27,7 +25,6 @@ export const MOCK_BOUNCES: Omit<BounceEmail, 'suppressed'>[] = [
     type: BounceType.SpamComplaint,
     reason: 'User marked message as spam.',
     status: 'Complaint',
-    provider: 'feedback.yahoo.com',
   },
   {
     id: 'b4',
@@ -36,7 +33,6 @@ export const MOCK_BOUNCES: Omit<BounceEmail, 'suppressed'>[] = [
     type: BounceType.Autoresponder,
     reason: 'Out of Office AutoReply',
     status: 'Delivered',
-    provider: 'corporate-server.net',
   },
   {
     id: 'b5',
@@ -45,7 +41,6 @@ export const MOCK_BOUNCES: Omit<BounceEmail, 'suppressed'>[] = [
     type: BounceType.Hard,
     reason: '550 5.1.2 Host or domain name not found.',
     status: 'Failed',
-    provider: 'mx.google.com',
   },
   {
     id: 'b6',
@@ -54,7 +49,6 @@ export const MOCK_BOUNCES: Omit<BounceEmail, 'suppressed'>[] = [
     type: BounceType.Soft,
     reason: '421 4.4.2 Connection timed out.',
     status: 'Delayed',
-    provider: 'random-isp.com',
   },
   {
     id: 'b7',
@@ -63,7 +57,6 @@ export const MOCK_BOUNCES: Omit<BounceEmail, 'suppressed'>[] = [
     type: BounceType.Soft,
     reason: '451 4.7.1 Service unavailable, please try again later.',
     status: 'Delayed',
-    provider: 'private-server.org',
   },
   {
     id: 'b8',
@@ -72,7 +65,6 @@ export const MOCK_BOUNCES: Omit<BounceEmail, 'suppressed'>[] = [
     type: BounceType.Hard,
     reason: '550 No such user here.',
     status: 'Failed',
-    provider: 'mail.protection.outlook.com',
   },
   {
     id: 'b9',
@@ -81,7 +73,6 @@ export const MOCK_BOUNCES: Omit<BounceEmail, 'suppressed'>[] = [
     type: BounceType.Unknown,
     reason: 'An unidentified delivery error occurred.',
     status: 'Failed',
-    provider: 'unknown-provider.com',
   },
   {
     id: 'b10',
@@ -90,67 +81,65 @@ export const MOCK_BOUNCES: Omit<BounceEmail, 'suppressed'>[] = [
     type: BounceType.Soft,
     reason: '554 5.7.1 Message rejected due to content policy.',
     status: 'Failed',
-    provider: 'corporate-server.net',
   },
 ];
 
 
 export const RAW_BOUNCE_SAMPLES: string[] = [
-`From: MAILER-DAEMON@smtp.google.com
+`From: MAILER-DAEMON@smtp.example.com
 To: sender@yourdomain.com
 Subject: Undelivered Mail Returned to Sender
 
-This is the mail system at host smtp.google.com.
+This is the mail system at host smtp.example.com.
 I'm sorry to have to inform you that your message could not
 be delivered to one or more recipients.
 
 <nonexistent-user@domain.com>: 550 5.1.1 The email account that you tried to reach does not exist.`,
 
-`From: MAILER-DAEMON@smtp.protection.outlook.com
+`From: MAILER-DAEMON@smtp.example.com
 To: sender@yourdomain.com
 Subject: Delivery Status Notification (Delay)
 
-This is the mail system at host smtp.protection.outlook.com.
+This is the mail system at host smtp.example.com.
 Your message to <full-mailbox@provider.net> was automatically delayed.
 Message will be retried for 2 more day(s).
 
 Reason: 452 4.2.2 The email account that you tried to reach is over quota.`,
 
-`From: postmaster@feedback.yahoo.com
+`From: postmaster@isp.com
 To: sender@yourdomain.com
 Subject: Feedback Loop Report
 
-This is a feedback loop report from Yahoo.
+This is a feedback loop report from ISP.com.
 A user has reported a message as spam.
 Source-IP: 192.0.2.1
 Message-ID: <message-id@yourdomain.com>
-Recipient: <spam-reporter@isp.com>
-Feedback-Type: abuse`,
+Recipient: <spam-reporter@isp.com>`,
 
-`From: MAILER-DAEMON@smtp.google.com
+`From: MAILER-DAEMON@smtp.example.com
 To: sender@yourdomain.com
 Subject: Undelivered Mail Returned to Sender
 
-This is the mail system at host smtp.google.com.
+This is the mail system at host smtp.example.com.
 I'm sorry to have to inform you that your message could not
 be delivered to one or more recipients.
 
 <user@bad-dns-domain.org>: 550 5.1.2 Host or domain name not found.`,
 
-`From: MAILER-DAEMON@corporate-server.net
+`From: MAILER-DAEMON@smtp.example.com
 To: sender@yourdomain.com
 Subject: Delivery Status Notification (Failure)
 
-This is the mail system at host corporate-server.net.
+This is the mail system at host smtp.example.com.
 Your message to <policy-violation@corporate.com> could not be delivered.
 
 Reason: 554 5.7.1 Message rejected due to content policy.`,
 
-`From: MAILER-DAEMON@random-isp.com
+`From: MAILER-DAEMON@smtp.example.com
 To: sender@yourdomain.com
 Subject: Delivery Status Notification (Delay)
 
-This is the mail system at host random-isp.com.
+This is the mail system at host smtp.example.com.
 Your message to <server-down@company.com> was automatically delayed.
 
 Reason: 421 4.4.2 Connection timed out.`,

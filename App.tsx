@@ -5,7 +5,6 @@ import Dashboard from './components/Dashboard';
 import ConfigurationGuide from './components/ConfigurationGuide';
 import SuppressionList from './components/SuppressionList';
 import ProcessingView from './components/ProcessingView';
-import Documentation from './components/Documentation';
 import { View, BounceEmail, BounceType } from './types';
 import { MOCK_BOUNCES } from './constants';
 
@@ -35,8 +34,6 @@ const App: React.FC = () => {
         return <SuppressionList bounces={bouncedEmails} onReactivate={handleReactivate} />;
       case View.PROCESSING:
         return <ProcessingView onProcessNewBounce={handleProcessNewBounce} />;
-      case View.DOCUMENTATION:
-        return <Documentation />;
       default:
         return <Dashboard bounces={bouncedEmails} />;
     }

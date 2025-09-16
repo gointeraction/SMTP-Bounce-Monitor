@@ -1,3 +1,4 @@
+
 export enum BounceType {
   Hard = 'Hard',
   Soft = 'Soft',
@@ -14,7 +15,6 @@ export interface BounceEmail {
   reason: string;
   status: string;
   suppressed: boolean;
-  provider: string;
 }
 
 export enum View {
@@ -22,5 +22,4 @@ export enum View {
   CONFIGURATION = 'CONFIGURATION',
   SUPPRESSION_LIST = 'SUPPRESSION_LIST',
   PROCESSING = 'PROCESSING',
-  DOCUMENTATION = 'DOCUMENTATION',
 }
