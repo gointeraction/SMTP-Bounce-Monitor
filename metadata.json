@@ -1,0 +1,5 @@
+{
+  "name": "SMTP Bounce Monitor",
+  "description": "An elegant dashboard to monitor and analyze bounced emails from your SMTP server, with an integrated AI-powered guide for server configuration.",
+  "requestFramePermissions": []
+}
